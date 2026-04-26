@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Home from './pages/Home'
@@ -10,7 +10,7 @@ import CustomCursor from './components/CustomCursor'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <CustomCursor />
       <div className="flex flex-col min-h-screen" style={{ background: '#0d1117' }}>
         <Navbar />
@@ -25,6 +25,6 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </Router>
   )
 }
