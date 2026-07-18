@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom'
 import { BarChart2, Search, GitBranch, TreePine, Layers, Code2, Cpu, Zap, MousePointerClick, Settings2, PlayCircle, Bot } from 'lucide-react'
 
 const features = [
-  { icon: BarChart2, title: 'Sorting Algorithms', desc: 'Bubble, Merge, Quick, Heap, Counting Sort with animated bars', color: '#2f81f7' },
-  { icon: Search, title: 'Searching Algorithms', desc: 'Linear, Binary, Jump, Interpolation search', color: '#3fb950' },
-  { icon: GitBranch, title: 'Graph Algorithms', desc: 'BFS, DFS, Dijkstra, Bellman-Ford, Prim, Kruskal', color: '#2f81f7' },
-  { icon: TreePine, title: 'Tree Algorithms', desc: 'BST Insert/Delete, AVL Trees, Heap, all traversals', color: '#3fb950' },
-  { icon: Layers, title: 'Dynamic Programming', desc: 'Fibonacci, Knapsack, LCS, Coin Change, Edit Distance', color: '#2f81f7' },
-  { icon: Code2, title: 'Custom Execution', desc: 'Write JavaScript and execute live in a secure sandbox', color: '#3fb950' },
+  { icon: BarChart2, title: 'Sorting Algorithms', desc: 'Bubble, Merge, Quick, Heap, Counting Sort with animated bars', color: '#0969da' },
+  { icon: Search, title: 'Searching Algorithms', desc: 'Linear, Binary, Jump, Interpolation search', color: '#1a7f37' },
+  { icon: GitBranch, title: 'Graph Algorithms', desc: 'BFS, DFS, Dijkstra, Bellman-Ford, Prim, Kruskal', color: '#0969da' },
+  { icon: TreePine, title: 'Tree Algorithms', desc: 'BST Insert/Delete, AVL Trees, Heap, all traversals', color: '#1a7f37' },
+  { icon: Layers, title: 'Dynamic Programming', desc: 'Fibonacci, Knapsack, LCS, Coin Change, Edit Distance', color: '#0969da' },
+  { icon: Code2, title: 'Custom Execution', desc: 'Write JavaScript and execute live in a secure sandbox', color: '#1a7f37' },
 ]
 
 import { quotes } from '../data/quotes'
@@ -73,16 +73,16 @@ export default function About() {
         <h2 className="section-title mb-6">How Algorythm Works</h2>
         <div className="relative">
           {/* Connecting line */}
-          <div className="hidden md:block absolute left-[28px] top-4 bottom-8 w-px bg-gh-border" style={{ borderColor: '#21262d' }}></div>
+          <div className="hidden md:block absolute left-[28px] top-4 bottom-8 w-px bg-gh-border" style={{ borderColor: 'var(--border-color)' }}></div>
           
           <div className="space-y-8">
             {/* Step 1 */}
             <div className="relative flex gap-5 items-start group">
-              <div className="w-14 h-14 rounded-full bg-[#161b22] border border-[#30363d] flex shrink-0 items-center justify-center relative z-10 text-gh-blue shadow-lg group-hover:scale-110 group-hover:border-[#2f81f7] transition-all">
+              <div className="w-14 h-14 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] flex shrink-0 items-center justify-center relative z-10 text-gh-blue shadow-lg group-hover:scale-110 group-hover:border-[var(--primary)] transition-all">
                 <MousePointerClick size={22} />
               </div>
               <div className="pt-1.5">
-                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Choose an Algorithm <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[#21262d] px-2 py-0.5 rounded-sm">Explore</span></h3>
+                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Choose an Algorithm <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[var(--border-muted)] px-2 py-0.5 rounded-sm">Explore</span></h3>
                 <p className="text-sm text-gh-subtle leading-relaxed max-w-xl">
                   Select from over 12 built-in algorithms spanning 5 distinct computer science categories. Whether it's pathfinding via Dijkstra or dividing arrays with Quick Sort, Algorythm gives you access instantly.
                 </p>
@@ -91,11 +91,11 @@ export default function About() {
 
             {/* Step 2 */}
             <div className="relative flex gap-5 items-start group">
-              <div className="w-14 h-14 rounded-full bg-[#161b22] border border-[#30363d] flex shrink-0 items-center justify-center relative z-10 text-gh-green shadow-lg group-hover:scale-110 group-hover:border-gh-green transition-all">
+              <div className="w-14 h-14 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] flex shrink-0 items-center justify-center relative z-10 text-gh-green shadow-lg group-hover:scale-110 group-hover:border-gh-green transition-all">
                 <Settings2 size={22} />
               </div>
               <div className="pt-1.5">
-                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Configure Input State <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[#21262d] px-2 py-0.5 rounded-sm">Setup</span></h3>
+                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Configure Input State <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[var(--border-muted)] px-2 py-0.5 rounded-sm">Setup</span></h3>
                 <p className="text-sm text-gh-subtle leading-relaxed max-w-xl">
                   Algorythm auto-prepares the exact data structure required—be it an unsorted array, a hierarchical tree, a weighted graph, or a dynamic programming matrix—getting everything ready to trace perfectly.
                 </p>
@@ -104,11 +104,11 @@ export default function About() {
 
             {/* Step 3 */}
             <div className="relative flex gap-5 items-start group">
-              <div className="w-14 h-14 rounded-full bg-[#161b22] border border-[#30363d] flex shrink-0 items-center justify-center relative z-10 text-[#d29922] shadow-lg group-hover:scale-110 group-hover:border-[#d29922] transition-all">
+              <div className="w-14 h-14 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] flex shrink-0 items-center justify-center relative z-10 text-[#d29922] shadow-lg group-hover:scale-110 group-hover:border-[#d29922] transition-all">
                 <PlayCircle size={22} />
               </div>
               <div className="pt-1.5">
-                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Step-by-Step UI Execution <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[#21262d] px-2 py-0.5 rounded-sm">Play</span></h3>
+                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">Step-by-Step UI Execution <span className="text-[10px] uppercase tracking-wider text-gh-subtle bg-[var(--border-muted)] px-2 py-0.5 rounded-sm">Play</span></h3>
                 <p className="text-sm text-gh-subtle leading-relaxed max-w-xl">
                   Hit run and watch geometry map exactly to the pseudo-code tracking on your right. Values shift, colors indicate "visited" vs "processing," and variables update dynamically as the algorithm reaches conclusion.
                 </p>
@@ -117,11 +117,11 @@ export default function About() {
 
             {/* Step 4 */}
             <div className="relative flex gap-5 items-start group">
-              <div className="w-14 h-14 rounded-full bg-[#161b22] border border-[#30363d] flex shrink-0 items-center justify-center relative z-10 text-gh-blue shadow-[0_0_15px_rgba(47,129,247,0.15)] group-hover:shadow-[0_0_20px_rgba(47,129,247,0.4)] transition-all">
+              <div className="w-14 h-14 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] flex shrink-0 items-center justify-center relative z-10 text-gh-blue shadow-[0_0_15px_rgba(9,105,218,0.08)] group-hover:shadow-[0_0_20px_rgba(9,105,218,0.2)] transition-all">
                 <Bot size={22} />
               </div>
               <div className="pt-1.5">
-                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">The AlgoKun AI Subroutine <span className="text-[10px] uppercase tracking-wider text-[#2f81f7] bg-[#1f4088] bg-opacity-30 border border-[#2f81f7] border-opacity-50 px-2.5 py-0.5 rounded-sm shadow-[0_0_8px_rgba(47,129,247,0.2)]">Gemini Built-in</span></h3>
+                <h3 className="text-base font-bold text-gh-text mb-1.5 flex items-center gap-2">The AlgoKun AI Subroutine <span className="text-[10px] uppercase tracking-wider text-[var(--primary)] bg-[rgba(9,105,218,0.06)] border border-[rgba(9,105,218,0.25)] px-2.5 py-0.5 rounded-sm shadow-[0_0_8px_rgba(9,105,218,0.08)]">Gemini Built-in</span></h3>
                 <p className="text-sm text-gh-subtle leading-relaxed max-w-xl">
                   Link your Google Gemini API key and AlgoKun—your resident AI animated avatar—starts interpreting real-time code executions. She acts as your personal AI tutor, providing intuitive logic breakdowns specific to the exact current frame of animation!
                 </p>

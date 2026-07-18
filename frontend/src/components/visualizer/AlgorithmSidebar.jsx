@@ -11,14 +11,14 @@ const CATEGORIES = [
   { id: 'dp', label: 'Dynamic Programming', color: '#2f81f7' },
 ]
 
-export default function AlgorithmSidebar() {
+export default function AlgorithmSidebar({ onClose }) {
   const { selectedAlgorithm, setSelectedAlgorithm } = useVisualizerStore()
   const [expandedCat, setExpandedCat] = useState('sorting')
 
   const algosInCat = cat => ALGORITHMS.filter(a => a.category === cat)
 
   return (
-    <div className="w-52 xl:w-56 shrink-0 overflow-y-auto border-r" style={{ borderColor: '#21262d', background: '#0d1117' }}>
+    <div className="h-full w-full overflow-y-auto border-r" style={{ borderColor: 'var(--border-color)', background: 'var(--background)' }}>
       <div className="p-3 space-y-0.5">
         {CATEGORIES.map(cat => (
           <div key={cat.id}>
@@ -43,7 +43,10 @@ export default function AlgorithmSidebar() {
                     key={algo.id}
                     id={`algo-${algo.id}`}
                     className={selectedAlgorithm === algo.id ? 'nav-item-active' : 'nav-item'}
-                    onClick={() => setSelectedAlgorithm(algo.id)}
+                    onClick={() => {
+                      setSelectedAlgorithm(algo.id)
+                      if (onClose) onClose()
+                    }}
                   >
                     <span className="flex-1">{algo.name}</span>
                     <span className={`badge text-[9px] ${algo.difficulty === 'Easy' ? 'badge-easy' : algo.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard'}`}>

@@ -12,7 +12,7 @@ export default function App() {
   return (
     <Router>
       <CustomCursor />
-      <div className="flex flex-col min-h-screen" style={{ background: '#0d1117' }}>
+      <div className="flex flex-col min-h-screen" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
         <Navbar />
         <main className="flex-1">
           <Routes>

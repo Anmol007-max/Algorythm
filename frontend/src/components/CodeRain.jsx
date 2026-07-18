@@ -21,7 +21,7 @@ export default function CodeRain() {
     const raf = { id: null }
 
     function draw() {
-      ctx.fillStyle = 'rgba(13,17,23,0.07)'
+      ctx.fillStyle = 'rgba(255,255,255,0.07)'
       ctx.fillRect(0, 0, w, h)
 
       for (let i = 0; i < drops.length; i++) {
@@ -30,8 +30,8 @@ export default function CodeRain() {
 
         // Head of stream — bright
         if (drops[i] > 0 && drops[i] * fontSize < h) {
-          ctx.fillStyle = 'rgba(47,129,247,0.9)'
-          ctx.shadowColor = '#2f81f7'
+          ctx.fillStyle = 'rgba(9,105,218,0.9)'
+          ctx.shadowColor = '#0969da'
           ctx.shadowBlur = 8
           ctx.font = `bold ${fontSize}px "JetBrains Mono", monospace`
           ctx.fillText(char, i * fontSize, y)
@@ -39,7 +39,7 @@ export default function CodeRain() {
 
         // Trail
         ctx.shadowBlur = 0
-        ctx.fillStyle = 'rgba(47,129,247,0.18)'
+        ctx.fillStyle = 'rgba(9,105,218,0.18)'
         ctx.font = `${fontSize}px "JetBrains Mono", monospace`
         ctx.fillText(char, i * fontSize, y - fontSize)
 

@@ -194,10 +194,10 @@ function SpeechBubble({ text }) {
       <div
         className="relative px-3 py-2.5 text-xs leading-relaxed rounded-2xl rounded-bl-none"
         style={{
-          background: 'linear-gradient(135deg, #1c2541 0%, #0f1c3a 100%)',
-          border: '1px solid rgba(47,129,247,0.4)',
-          boxShadow: '0 0 20px rgba(47,129,247,0.15), inset 0 1px 0 rgba(255,255,255,0.06)',
-          color: '#e6edf3',
+          background: 'linear-gradient(135deg, #ffffff 0%, #f6f8fa 100%)',
+          border: '1px solid rgba(9, 105, 218, 0.25)',
+          boxShadow: '0 4px 16px rgba(9, 105, 218, 0.08)',
+          color: 'var(--foreground)',
           minHeight: 48,
           maxWidth: 220,
         }}
@@ -208,7 +208,7 @@ function SpeechBubble({ text }) {
           animate={{ opacity: [1, 0] }}
           transition={{ duration: 0.5, repeat: Infinity }}
           className="inline-block w-0.5 h-3 ml-0.5 align-middle"
-          style={{ background: '#2f81f7' }}
+          style={{ background: 'var(--primary)' }}
         />
         {/* Bubble tail */}
         <span
@@ -216,7 +216,7 @@ function SpeechBubble({ text }) {
           style={{
             borderLeft: '8px solid transparent',
             borderRight: '8px solid transparent',
-            borderTop: '10px solid rgba(47,129,247,0.4)',
+            borderTop: '10px solid rgba(9, 105, 218, 0.25)',
           }}
         />
         <span
@@ -224,7 +224,7 @@ function SpeechBubble({ text }) {
           style={{
             borderLeft: '7px solid transparent',
             borderRight: '7px solid transparent',
-            borderTop: '9px solid #1c2541',
+            borderTop: '9px solid #ffffff',
           }}
         />
       </div>
@@ -265,7 +265,7 @@ export default function AvatarTutor({ message, isPlaying }) {
         {/* Badge */}
         <motion.div
           className="absolute -top-1 -right-1 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full"
-          style={{ background: '#2f81f7', color: 'white' }}
+          style={{ background: 'var(--primary)', color: 'white' }}
           animate={{ scale: isPlaying ? [1, 1.2, 1] : 1 }}
           transition={{ duration: 0.6, repeat: isPlaying ? Infinity : 0 }}
         >

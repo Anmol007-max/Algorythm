@@ -2,14 +2,15 @@ import { motion, useInView, useAnimation } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Zap, ArrowRight, BarChart2, Search, GitBranch, TreePine, Layers, Code2, Terminal } from 'lucide-react'
 import { useRef, useEffect, useState } from 'react'
+import { Ripple } from '../components/magicui/Ripple'
 
 const categories = [
-  { icon: BarChart2, label: 'Sorting', desc: 'Bubble · Merge · Quick · Heap', count: 6, to: '/visualizer', color: '#2f81f7' },
-  { icon: Search, label: 'Searching', desc: 'Linear · Binary · Jump', count: 4, to: '/visualizer', color: '#3fb950' },
-  { icon: GitBranch, label: 'Graphs', desc: 'BFS · DFS · Dijkstra · Bellman-Ford', count: 6, to: '/visualizer', color: '#2f81f7' },
-  { icon: TreePine, label: 'Trees', desc: 'BST · AVL · Heap · Traversals', count: 4, to: '/visualizer', color: '#3fb950' },
-  { icon: Layers, label: 'Dynamic Programming', desc: 'Fibonacci · Knapsack · LCS · Edit Distance', count: 5, to: '/visualizer', color: '#2f81f7' },
-  { icon: Code2, label: 'Custom Code', desc: 'Run your own JavaScript algorithm', count: null, to: '/custom', color: '#3fb950' },
+  { icon: BarChart2, label: 'Sorting', desc: 'Bubble · Merge · Quick · Heap', count: 6, to: '/visualizer', color: '#0969da' },
+  { icon: Search, label: 'Searching', desc: 'Linear · Binary · Jump', count: 4, to: '/visualizer', color: '#1a7f37' },
+  { icon: GitBranch, label: 'Graphs', desc: 'BFS · DFS · Dijkstra · Bellman-Ford', count: 6, to: '/visualizer', color: '#0969da' },
+  { icon: TreePine, label: 'Trees', desc: 'BST · AVL · Heap · Traversals', count: 4, to: '/visualizer', color: '#1a7f37' },
+  { icon: Layers, label: 'Dynamic Programming', desc: 'Fibonacci · Knapsack · LCS · Edit Distance', count: 5, to: '/visualizer', color: '#0969da' },
+  { icon: Code2, label: 'Custom Code', desc: 'Run your own JavaScript algorithm', count: null, to: '/custom', color: '#1a7f37' },
 ]
 
 // ── Animated counter ──────────────────────────────────────────────
@@ -60,12 +61,12 @@ function GlitchText({ children }) {
         <>
           <span
             className="absolute inset-0"
-            style={{ color: '#2f81f7', transform: 'translate(-2px, 0)', clipPath: 'polygon(0 20%, 100% 20%, 100% 40%, 0 40%)', opacity: 0.8 }}
+            style={{ color: 'var(--primary)', transform: 'translate(-2px, 0)', clipPath: 'polygon(0 20%, 100% 20%, 100% 40%, 0 40%)', opacity: 0.8 }}
             aria-hidden
           >{children}</span>
           <span
             className="absolute inset-0"
-            style={{ color: '#f85149', transform: 'translate(2px, 0)', clipPath: 'polygon(0 60%, 100% 60%, 100% 80%, 0 80%)', opacity: 0.8 }}
+            style={{ color: 'var(--danger)', transform: 'translate(2px, 0)', clipPath: 'polygon(0 60%, 100% 60%, 100% 80%, 0 80%)', opacity: 0.8 }}
             aria-hidden
           >{children}</span>
         </>
@@ -128,28 +129,28 @@ function TerminalPreview() {
   }, [charIndex])
 
   return (
-    <div className="card p-4 mt-10 font-mono text-xs" style={{ background: '#0a0e18' }}>
+    <div className="card p-4 mt-10 font-mono text-xs" style={{ background: 'var(--card-bg)' }}>
       <div className="flex items-center gap-2 mb-3">
         <Terminal size={12} className="text-muted" />
         <span className="text-muted">Algorythm Terminal Preview</span>
         <div className="ml-auto flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#f85149' }} />
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d29922' }} />
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#3fb950' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#cf222e' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d4a72c' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#1a7f37' }} />
         </div>
       </div>
       <div className="space-y-1 min-h-[100px]">
         {lines.map((line, i) => (
-          <div key={i} style={{ color: i === lineIndex ? '#e6edf3' : '#5c6370' }}>
+          <div key={i} style={{ color: i === lineIndex ? 'var(--foreground)' : 'var(--text-muted)' }}>
             {line === '' ? (
-              <motion.span animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }}>▌</motion.span>
+              <motion.span className="text-gh-text font-bold" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }}>▌</motion.span>
             ) : (
               <>
-                <span style={{ color: line.startsWith('$') ? '#3fb950' : line.startsWith('>') ? '#2f81f7' : '#e6edf3' }}>
+                <span style={{ color: line.startsWith('$') ? '#1a7f37' : line.startsWith('>') ? '#0969da' : 'var(--foreground)' }}>
                   {line}
                 </span>
                 {i === lineIndex && (
-                  <motion.span animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }}>▌</motion.span>
+                  <motion.span className="text-gh-text font-bold" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }}>▌</motion.span>
                 )}
               </>
             )}
@@ -181,7 +182,7 @@ function CategoryCard({ cat, index }) {
         to={cat.to}
         ref={ref}
         onMouseMove={handleMouseMove}
-        className="card-glow card-hover p-5 flex flex-col gap-3"
+        className="card-glow card-hover glass-panel p-5 flex flex-col gap-3"
       >
         <div className="flex items-start justify-between">
           <div className="w-9 h-9 rounded-lg flex items-center justify-center"
@@ -205,7 +206,7 @@ function CategoryCard({ cat, index }) {
 const PARTICLES = Array.from({ length: 14 }, (_, i) => ({
   x: Math.random() * 100, y: Math.random() * 100,
   size: Math.random() * 4 + 2,
-  color: i % 2 === 0 ? '#2f81f7' : '#3fb950',
+  color: i % 2 === 0 ? '#0969da' : '#1a7f37',
   duration: 3 + Math.random() * 4,
   delay: Math.random() * 3,
 }))
@@ -224,23 +225,24 @@ export default function Home() {
       <div className="fixed inset-0 pointer-events-none grid-lines opacity-40" />
 
       {/* ── Hero ── */}
-      <section className="relative max-w-4xl mx-auto px-6 pt-20 pb-12">
+      <section className="relative max-w-4xl mx-auto px-6 pt-20 pb-12 overflow-visible isolate">
+        <Ripple className="-z-10" mainCircleOpacity={0.06} mainCircleSize={180} />
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           {/* Tag */}
           <motion.div
             className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full mb-6 border"
-            style={{ borderColor: 'rgba(47,129,247,0.35)', background: 'rgba(47,129,247,0.08)', color: '#2f81f7' }}
-            animate={{ boxShadow: ['0 0 0px rgba(47,129,247,0)', '0 0 12px rgba(47,129,247,0.3)', '0 0 0px rgba(47,129,247,0)'] }}
+            style={{ borderColor: 'rgba(9,105,218,0.3)', background: 'rgba(9,105,218,0.06)', color: 'var(--primary)' }}
+            animate={{ boxShadow: ['0 0 0px rgba(9,105,218,0)', '0 0 12px rgba(9,105,218,0.15)', '0 0 0px rgba(9,105,218,0)'] }}
             transition={{ duration: 2.5, repeat: Infinity }}
           >
             <span className="status-live" />
             Open Source · 71 problems · No login
           </motion.div>
 
-          <h1 className="text-5xl md:text-6xl font-black tracking-[0.15em] uppercase mb-5 leading-none">
-            <GlitchText>See Algorithms</GlitchText>
+          <h1 className="text-6xl md:text-8xl font-display font-black tracking-tight mb-6 leading-[1.1]">
+            <GlitchText>Visualize Code</GlitchText>
             <br />
-            <span style={{ color: '#2f81f7', textShadow: '0 0 30px rgba(47,129,247,0.4)' }}>In Motion</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2f81f7] via-[#79c0ff] to-[#d2a8ff] animate-gradient-x pb-2 inline-block">In Real-Time</span>
           </h1>
 
           <p className="text-muted text-lg max-w-xl mb-8 leading-relaxed">
@@ -278,7 +280,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 + i * 0.08 }}
-              className="card p-4 text-center"
+              className="glass-panel rounded-xl p-4 text-center"
             >
               <div className="text-2xl font-black mb-0.5">
                 <Counter to={s.to} suffix={s.suffix || ''} />
@@ -296,11 +298,11 @@ export default function Home() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="card p-6 flex flex-col md:flex-row items-center gap-6 border-animated"
-          style={{ borderColor: 'rgba(47,129,247,0.25)', background: 'linear-gradient(135deg, #111928 0%, #0d1520 100%)' }}
+          style={{ borderColor: 'rgba(9,105,218,0.2)', background: 'linear-gradient(135deg, #f6f8fa 0%, #ffffff 100%)' }}
         >
           {/* Avatar preview */}
           <div className="w-28 h-28 shrink-0 relative">
-            <div className="absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle, rgba(47,129,247,0.2) 0%, transparent 70%)' }} />
+            <div className="absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle, rgba(9,105,218,0.1) 0%, transparent 70%)' }} />
             <svg viewBox="0 0 160 200" className="w-full h-full">
               <defs>
                 <radialGradient id="sg2" cx="50%" cy="40%" r="60%">
@@ -350,7 +352,7 @@ export default function Home() {
 
       {/* ── CTA ── */}
       <section className="max-w-4xl mx-auto px-6 pb-20">
-        <div className="card p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="glass-panel rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
           <div>
             <h2 className="font-bold text-xl mb-1">Ready to practice?</h2>
             <p className="text-muted text-sm">71 problems with executable test cases. Edit, run, verify — in browser.</p>

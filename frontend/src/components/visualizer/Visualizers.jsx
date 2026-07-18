@@ -19,11 +19,11 @@ export function SortingVisualizer({ step }) {
           const isSorted = step.sorted?.includes(i)
           const isPivot = step.pivot === i
 
-          let bg = '#30363d'
-          if (isSorted) bg = '#3fb950'
-          else if (isComparing) bg = '#f85149'
-          else if (isPivot) bg = '#d29922'
-          else bg = '#2f81f7'
+          let bg = '#afb8c1'
+          if (isSorted) bg = '#1a7f37'
+          else if (isComparing) bg = '#cf222e'
+          else if (isPivot) bg = '#9a6700'
+          else bg = '#0969da'
 
           return (
             <motion.div
@@ -61,14 +61,14 @@ export function SearchingVisualizer({ step }) {
           const isMid = step.mid === i
           const isActive = step.range?.includes(i)
 
-          let bg = '#21262d'
-          let border = '#30363d'
-          let textColor = '#8b949e'
+          let bg = 'var(--card-bg)'
+          let border = 'var(--border-color)'
+          let textColor = 'var(--foreground)'
 
-          if (isTarget) { bg = '#238636'; border = '#3fb950'; textColor = '#ffffff' }
-          else if (isMid) { bg = '#1f4088'; border = '#2f81f7'; textColor = '#ffffff' }
-          else if (isActive) { bg = '#161b22'; border = '#2f81f7'; textColor = '#e6edf3' }
-          else if (step.eliminated?.includes(i)) { bg = '#0d1117'; textColor = '#484f58' }
+          if (isTarget) { bg = '#1a7f37'; border = '#2da44e'; textColor = '#ffffff' }
+          else if (isMid) { bg = '#0969da'; border = '#54a3ff'; textColor = '#ffffff' }
+          else if (isActive) { bg = 'rgba(9, 105, 218, 0.08)'; border = '#0969da'; textColor = '#0969da' }
+          else if (step.eliminated?.includes(i)) { bg = 'var(--card-hover-bg)'; border = 'var(--border-muted)'; textColor = 'var(--text-muted)' }
 
           return (
             <motion.div
@@ -124,7 +124,7 @@ export function GraphViz({ step }) {
 
     const edgeSel = svg.append('g').selectAll('line')
       .data(edges).join('line')
-      .attr('stroke', '#30363d').attr('stroke-width', 1.5)
+      .attr('stroke', 'var(--border-color)').attr('stroke-width', 1.5)
 
     const nodeSel = svg.append('g').selectAll('g')
       .data(nodes).join('g')
@@ -132,18 +132,28 @@ export function GraphViz({ step }) {
     nodeSel.append('circle')
       .attr('r', 18)
       .attr('fill', d => {
-        if (step?.current === d.id) return '#2f81f7'
-        if (step?.visited?.includes(d.id)) return '#238636'
-        if (step?.queue?.includes(d.id) || step?.queued?.includes(d.id)) return '#1f4088'
-        return '#21262d'
+        if (step?.current === d.id) return '#0969da'
+        if (step?.visited?.includes(d.id)) return '#1a7f37'
+        if (step?.queue?.includes(d.id) || step?.queued?.includes(d.id)) return '#ddf4ff'
+        return '#f6f8fa'
       })
-      .attr('stroke', d => step?.current === d.id ? '#388bfd' : '#30363d')
+      .attr('stroke', d => {
+        if (step?.current === d.id) return '#0969da'
+        if (step?.visited?.includes(d.id)) return '#1a7f37'
+        if (step?.queue?.includes(d.id) || step?.queued?.includes(d.id)) return '#0969da'
+        return 'var(--border-color)'
+      })
       .attr('stroke-width', 2)
 
     nodeSel.append('text')
       .text(d => d.id)
       .attr('text-anchor', 'middle').attr('dy', '0.35em')
-      .attr('fill', '#e6edf3').attr('font-size', 12).attr('font-weight', 600).attr('font-family', 'Inter')
+      .attr('fill', d => {
+        if (step?.current === d.id || step?.visited?.includes(d.id)) return '#ffffff'
+        if (step?.queue?.includes(d.id) || step?.queued?.includes(d.id)) return '#0969da'
+        return 'var(--foreground)'
+      })
+      .attr('font-size', 12).attr('font-weight', 600).attr('font-family', 'Inter')
 
     simulation.on('tick', () => {
       edgeSel
@@ -200,22 +210,41 @@ export function TreeViz({ step }) {
     <div className="flex-1 w-full overflow-hidden">
       <svg viewBox="0 0 560 320" className="w-full h-full">
         {edges.map((e, i) => (
-          <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="#30363d" strokeWidth={1.5} />
+          <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="var(--border-color)" strokeWidth={1.5} />
         ))}
         {nodes.map((n, i) => {
           const isActive = step.current === n.val
           const isVisited = step.visited?.includes(n.val)
+          const isQueued = step.queue?.includes(n.val) || step.queued?.includes(n.val)
+          let fill = 'var(--card-hover-bg)'
+          let stroke = 'var(--border-color)'
+          let textFill = 'var(--foreground)'
+
+          if (isActive) {
+            fill = '#0969da'
+            stroke = '#0969da'
+            textFill = '#ffffff'
+          } else if (isVisited) {
+            fill = '#1a7f37'
+            stroke = '#1a7f37'
+            textFill = '#ffffff'
+          } else if (isQueued) {
+            fill = '#ddf4ff'
+            stroke = '#0969da'
+            textFill = '#0969da'
+          }
+
           return (
             <g key={i} transform={`translate(${n.x},${n.y})`}>
               <motion.circle
                 r={20}
-                fill={isActive ? '#2f81f7' : isVisited ? '#238636' : '#21262d'}
-                stroke={isActive ? '#388bfd' : '#30363d'}
+                fill={fill}
+                stroke={stroke}
                 strokeWidth={2}
-                animate={{ fill: isActive ? '#2f81f7' : isVisited ? '#238636' : '#21262d' }}
+                animate={{ fill }}
                 transition={{ duration: 0.2 }}
               />
-              <text textAnchor="middle" dy="0.35em" fill="#e6edf3" fontSize={12} fontWeight={600} fontFamily="Inter">{n.val}</text>
+              <text textAnchor="middle" dy="0.35em" fill={textFill} fontSize={12} fontWeight={600} fontFamily="Inter">{n.val}</text>
             </g>
           )
         })}
@@ -235,7 +264,7 @@ export function DPTableViz({ step }) {
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center overflow-auto p-4">
-      <div className="border rounded-md overflow-hidden" style={{ borderColor: '#30363d' }}>
+      <div className="border rounded-md overflow-hidden" style={{ borderColor: 'var(--border-color)' }}>
         <table className="border-collapse text-xs font-mono">
           <tbody>
             {rows.map((row, ri) => (
@@ -247,12 +276,12 @@ export function DPTableViz({ step }) {
                       key={ci}
                       className="w-10 h-10 text-center border"
                       style={{
-                        borderColor: '#21262d',
-                        background: isActive ? 'rgba(47,129,247,0.2)' : cell !== 0 ? 'rgba(35,134,54,0.1)' : '#161b22',
-                        color: isActive ? '#2f81f7' : '#e6edf3',
+                        borderColor: 'var(--border-muted)',
+                        background: isActive ? 'rgba(9,105,218,0.12)' : cell !== 0 ? 'rgba(26,127,55,0.08)' : 'var(--card-bg)',
+                        color: isActive ? 'var(--primary)' : cell !== 0 ? 'var(--success)' : 'var(--foreground)',
                         fontWeight: isActive ? '700' : '400',
                       }}
-                      animate={{ backgroundColor: isActive ? 'rgba(47,129,247,0.2)' : 'transparent' }}
+                      animate={{ backgroundColor: isActive ? 'rgba(9,105,218,0.12)' : cell !== 0 ? 'rgba(26,127,55,0.08)' : 'var(--card-bg)' }}
                     >
                       {cell === Infinity ? '∞' : cell}
                     </motion.td>

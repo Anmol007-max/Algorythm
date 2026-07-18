@@ -6,24 +6,46 @@ export default {
     extend: {
       colors: {
         gh: {
-          bg: '#0d1117',
-          surface: '#161b22',
-          border: '#30363d',
-          muted: '#21262d',
-          text: '#e6edf3',
-          subtle: '#8b949e',
-          blue: '#2f81f7',
-          'blue-hover': '#388bfd',
-          green: '#3fb950',
-          'green-dark': '#238636',
-          red: '#f85149',
-          yellow: '#d29922',
+          bg: 'var(--background)',
+          surface: 'var(--card-bg)',
+          border: 'var(--border-color)',
+          muted: 'var(--border-muted)',
+          text: 'var(--foreground)',
+          subtle: 'var(--text-muted)',
+          blue: 'var(--primary)',
+          'blue-hover': 'var(--primary-hover)',
+          green: 'var(--success)',
+          'green-dark': 'var(--success-hover)',
+          red: 'var(--danger)',
+          yellow: 'var(--warning)',
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
+      animation: {
+        'gradient-x': 'gradient-x 15s ease infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      keyframes: {
+        'gradient-x': {
+          '0%, 100%': {
+            'background-size': '200% 200%',
+            'background-position': 'left center'
+          },
+          '50%': {
+            'background-size': '200% 200%',
+            'background-position': 'right center'
+          }
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        }
+      }
     },
   },
   plugins: [],

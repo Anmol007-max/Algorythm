@@ -68,7 +68,7 @@ function ProblemRow({ problem }) {
   const allPass = passCount === totalTests && totalTests > 0
 
   return (
-    <div className="border-b" style={{ borderColor: '#21262d' }}>
+    <div className="border-b" style={{ borderColor: 'var(--border-color)' }}>
       {/* Row header */}
       <button
         className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gh-muted transition-colors text-left"
@@ -97,7 +97,7 @@ function ProblemRow({ problem }) {
           >
             <div className="px-4 pb-4 pt-1">
               {/* Tabs */}
-              <div className="flex items-center gap-0 border-b mb-4" style={{ borderColor: '#21262d' }}>
+              <div className="flex items-center gap-0 border-b mb-4" style={{ borderColor: 'var(--border-color)' }}>
                 {['description', 'solution', 'run'].map(t => (
                   <button
                     key={t}
@@ -129,13 +129,13 @@ function ProblemRow({ problem }) {
 
               {/* Solution tab */}
               {tab === 'solution' && (
-                <div className="rounded-md overflow-hidden border" style={{ borderColor: '#30363d' }}>
+                <div className="rounded-md overflow-hidden border" style={{ borderColor: 'var(--border-color)' }}>
                   <Editor
                     height="220px"
                     language="javascript"
                     value={problem.solution}
-                    options={{ readOnly: true, minimap: { enabled: false }, fontSize: 12, scrollBeyondLastLine: false, lineNumbers: 'on', theme: 'vs-dark' }}
-                    theme="vs-dark"
+                    options={{ readOnly: true, minimap: { enabled: false }, fontSize: 12, scrollBeyondLastLine: false, lineNumbers: 'on', theme: 'vs' }}
+                    theme="vs"
                   />
                 </div>
               )}
@@ -144,8 +144,8 @@ function ProblemRow({ problem }) {
               {tab === 'run' && (
                 <div className="space-y-3">
                   {/* Editable code editor */}
-                  <div className="rounded-md overflow-hidden border" style={{ borderColor: '#30363d' }}>
-                    <div className="flex items-center justify-between px-3 py-1.5 border-b" style={{ borderColor: '#21262d', background: '#0d1117' }}>
+                  <div className="rounded-md overflow-hidden border" style={{ borderColor: 'var(--border-color)' }}>
+                    <div className="flex items-center justify-between px-3 py-1.5 border-b" style={{ borderColor: 'var(--border-color)', background: 'var(--card-hover-bg)' }}>
                       <span className="text-xs font-mono text-gh-subtle">main.js — editable</span>
                       <div className="flex gap-2">
                         <button
@@ -175,7 +175,7 @@ function ProblemRow({ problem }) {
                       value={code}
                       onChange={v => setCode(v || '')}
                       options={{ minimap: { enabled: false }, fontSize: 12, scrollBeyondLastLine: false, lineNumbers: 'on' }}
-                      theme="vs-dark"
+                      theme="vs"
                     />
                   </div>
 
@@ -202,11 +202,11 @@ function ProblemRow({ problem }) {
                       {testResult.results && (
                         <>
                           <div className={`card p-3 flex items-center gap-2 ${allPass ? 'border-gh-green/40' : 'border-gh-red/40'}`}
-                               style={{ borderColor: allPass ? 'rgba(63,185,80,0.4)' : 'rgba(248,81,73,0.4)' }}>
+                               style={{ borderColor: allPass ? 'rgba(26,127,55,0.4)' : 'rgba(207,34,46,0.4)' }}>
                             {allPass
                               ? <CheckCircle2 size={14} className="text-success shrink-0" />
                               : <XCircle size={14} className="text-danger shrink-0" />}
-                            <span className="text-xs font-semibold" style={{ color: allPass ? '#3fb950' : '#f85149' }}>
+                            <span className="text-xs font-semibold" style={{ color: allPass ? 'var(--success)' : 'var(--danger)' }}>
                               {passCount}/{totalTests} test cases passed
                             </span>
                           </div>
@@ -232,7 +232,7 @@ function ProblemRow({ problem }) {
                                   </div>
                                   <div>
                                     <span className="text-gh-subtle">Got: </span>
-                                    <span style={{ color: r.pass ? '#3fb950' : '#f85149' }}>{JSON.stringify(r.actual)}</span>
+                                    <span style={{ color: r.pass ? 'var(--success)' : 'var(--danger)' }}>{JSON.stringify(r.actual)}</span>
                                   </div>
                                 </div>
                               )}
@@ -322,7 +322,7 @@ export default function Problems() {
       {/* Problem list */}
       <div className="card overflow-hidden">
         {/* Table header */}
-        <div className="flex items-center gap-3 px-4 py-2 border-b" style={{ borderColor: '#21262d', background: '#0d1117' }}>
+        <div className="flex items-center gap-3 px-4 py-2 border-b" style={{ borderColor: 'var(--border-color)', background: 'var(--card-hover-bg)' }}>
           <span className="text-xs text-gh-subtle w-10">#</span>
           <span className="text-xs text-gh-subtle flex-1">Title</span>
           <span className="text-xs text-gh-subtle">Difficulty</span>

@@ -1,109 +1,150 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
 
 export default function CustomCursor() {
-  const dotRef = useRef(null)
-  const ringRef = useRef(null)
-  const pos = useRef({ x: -100, y: -100 })
-  const ring = useRef({ x: -100, y: -100 })
-  const raf = useRef(null)
+  const x = useMotionValue(-100)
+  const y = useMotionValue(-100)
+
+  // Spring configuration for smooth lag / physics-based tracking
+  const springConfig = { damping: 30, stiffness: 600, mass: 0.6 }
+  const xSpring = useSpring(x, springConfig)
+  const ySpring = useSpring(y, springConfig)
+
+  const [isHovered, setIsHovered] = useState(false)
+  const [isPressed, setIsPressed] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const dot = dotRef.current
-    const ringEl = ringRef.current
-    if (!dot || !ringEl) return
-
-    const onMove = (e) => {
-      pos.current = { x: e.clientX, y: e.clientY }
+    const handleMouseMove = (e) => {
+      x.set(e.clientX)
+      y.set(e.clientY)
+      if (!isVisible) setIsVisible(true)
     }
 
-    const onDown = () => {
-      dot.style.transform = 'translate(-50%,-50%) scale(0.5)'
-      ringEl.style.transform = 'translate(-50%,-50%) scale(1.5)'
-      ringEl.style.borderColor = '#3fb950'
-    }
-    const onUp = () => {
-      dot.style.transform = 'translate(-50%,-50%) scale(1)'
-      ringEl.style.transform = 'translate(-50%,-50%) scale(1)'
-      ringEl.style.borderColor = '#2f81f7'
+    const handleMouseLeaveWindow = () => {
+      setIsVisible(false)
     }
 
-    // Hover detection for interactive elements
-    const onHoverIn = () => {
-      ringEl.style.width = '40px'
-      ringEl.style.height = '40px'
-      ringEl.style.borderColor = '#3fb950'
-      dot.style.background = '#3fb950'
-    }
-    const onHoverOut = () => {
-      ringEl.style.width = '28px'
-      ringEl.style.height = '28px'
-      ringEl.style.borderColor = '#2f81f7'
-      dot.style.background = '#2f81f7'
+    const handleMouseEnterWindow = () => {
+      setIsVisible(true)
     }
 
-    document.addEventListener('mousemove', onMove)
-    document.addEventListener('mousedown', onDown)
-    document.addEventListener('mouseup', onUp)
+    const handleMouseDown = () => setIsPressed(true)
+    const handleMouseUp = () => setIsPressed(false)
 
-    const interactives = document.querySelectorAll('a, button, [role="button"], input, textarea')
-    interactives.forEach(el => {
-      el.addEventListener('mouseenter', onHoverIn)
-      el.addEventListener('mouseleave', onHoverOut)
+    window.addEventListener('mousemove', handleMouseMove)
+    document.addEventListener('mouseleave', handleMouseLeaveWindow)
+    document.addEventListener('mouseenter', handleMouseEnterWindow)
+    window.addEventListener('mousedown', handleMouseDown)
+    window.addEventListener('mouseup', handleMouseUp)
+
+    // Detect and apply hover behaviors for interactive components
+    const updateHoverListeners = () => {
+      const interactives = document.querySelectorAll(
+        'a, button, [role="button"], input, textarea, select, [tabindex="0"]'
+      )
+      
+      const onMouseEnter = () => setIsHovered(true)
+      const onMouseLeave = () => setIsHovered(false)
+
+      interactives.forEach((el) => {
+        el.addEventListener('mouseenter', onMouseEnter)
+        el.addEventListener('mouseleave', onMouseLeave)
+      })
+
+      // Return a cleanup function for these elements
+      return () => {
+        interactives.forEach((el) => {
+          el.removeEventListener('mouseenter', onMouseEnter)
+          el.removeEventListener('mouseleave', onMouseLeave)
+        })
+      }
+    }
+
+    // Initial attachment
+    let cleanHover = updateHoverListeners()
+
+    // Observe changes to the DOM to ensure dynamically added interactive elements are caught
+    const observer = new MutationObserver(() => {
+      if (typeof cleanHover === 'function') cleanHover()
+      cleanHover = updateHoverListeners()
     })
 
-    const animate = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.12
-      ring.current.y += (pos.current.y - ring.current.y) * 0.12
-
-      dot.style.left = pos.current.x + 'px'
-      dot.style.top = pos.current.y + 'px'
-      ringEl.style.left = ring.current.x + 'px'
-      ringEl.style.top = ring.current.y + 'px'
-
-      raf.current = requestAnimationFrame(animate)
-    }
-    animate()
+    observer.observe(document.body, { childList: true, subtree: true })
 
     return () => {
-      document.removeEventListener('mousemove', onMove)
-      document.removeEventListener('mousedown', onDown)
-      document.removeEventListener('mouseup', onUp)
-      interactives.forEach(el => {
-        el.removeEventListener('mouseenter', onHoverIn)
-        el.removeEventListener('mouseleave', onHoverOut)
-      })
-      cancelAnimationFrame(raf.current)
+      window.removeEventListener('mousemove', handleMouseMove)
+      document.removeEventListener('mouseleave', handleMouseLeaveWindow)
+      document.removeEventListener('mouseenter', handleMouseEnterWindow)
+      window.removeEventListener('mousedown', handleMouseDown)
+      window.removeEventListener('mouseup', handleMouseUp)
+      if (typeof cleanHover === 'function') cleanHover()
+      observer.disconnect()
     }
-  }, [])
+  }, [x, y, isVisible])
+
+  if (typeof window === 'undefined') return null
 
   return (
-    <>
-      {/* Dot */}
-      <div
-        ref={dotRef}
-        className="fixed pointer-events-none z-[9999]"
-        style={{
-          width: 7, height: 7,
-          borderRadius: '50%',
-          background: '#2f81f7',
-          transform: 'translate(-50%,-50%)',
-          transition: 'transform 0.1s, background 0.2s',
-          boxShadow: '0 0 8px #2f81f7',
-        }}
-      />
-      {/* Ring */}
-      <div
-        ref={ringRef}
-        className="fixed pointer-events-none z-[9998]"
-        style={{
-          width: 28, height: 28,
-          borderRadius: '50%',
-          border: '1.5px solid #2f81f7',
-          transform: 'translate(-50%,-50%)',
-          transition: 'width 0.2s, height 0.2s, border-color 0.2s, transform 0.15s',
-          opacity: 0.7,
-        }}
-      />
-    </>
+    <AnimatePresence>
+      {isVisible && (
+        <>
+          {/* Main Pointer Arrow (styled like Magic UI Pointer) */}
+          <motion.div
+            className="fixed pointer-events-none z-[9999]"
+            style={{
+              left: xSpring,
+              top: ySpring,
+              // Adjust offset so the point of the arrow is aligned with mouse coords
+              translateX: '-15%',
+              translateY: '-15%',
+            }}
+            animate={{
+              scale: isPressed ? 0.85 : isHovered ? 1.15 : 1,
+            }}
+            transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+          >
+            <svg
+              stroke={isHovered ? '#1a7f37' : '#0969da'}
+              fill={isHovered ? '#1a7f37' : '#0969da'}
+              strokeWidth="1.5"
+              viewBox="0 0 16 16"
+              height="18"
+              width="18"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{
+                transform: 'rotate(-70deg)',
+                filter: isHovered 
+                  ? 'drop-shadow(0 0 6px rgba(26, 127, 55, 0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                  : 'drop-shadow(0 0 4px rgba(9, 105, 218, 0.5)) drop-shadow(0 2px 4px rgba(0,0,0,0.3))',
+                transition: 'stroke 0.2s, fill 0.2s, filter 0.2s',
+              }}
+            >
+              <path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z" />
+            </svg>
+          </motion.div>
+
+          {/* Interactive Trailing Halo Ring */}
+          <motion.div
+            className="fixed pointer-events-none z-[9998] rounded-full border"
+            style={{
+              left: xSpring,
+              top: ySpring,
+              translateX: '-50%',
+              translateY: '-50%',
+              borderColor: isHovered ? 'rgba(26, 127, 55, 0.4)' : 'rgba(9, 105, 218, 0.4)',
+              background: isHovered ? 'rgba(26, 127, 55, 0.03)' : 'rgba(9, 105, 218, 0.03)',
+            }}
+            animate={{
+              width: isHovered ? 30 : 14,
+              height: isHovered ? 30 : 14,
+              opacity: isHovered ? 0.9 : 0.35,
+              scale: isPressed ? 0.8 : 1,
+            }}
+            transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+          />
+        </>
+      )}
+    </AnimatePresence>
   )
 }

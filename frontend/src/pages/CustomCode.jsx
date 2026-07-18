@@ -118,15 +118,15 @@ export default function CustomCode() {
       {/* Controls bar */}
       <div className="flex items-center gap-3 mb-4">
         {/* Language tabs */}
-        <div className="flex items-center border rounded-md overflow-hidden" style={{ borderColor: '#30363d' }}>
+        <div className="flex items-center border rounded-md overflow-hidden" style={{ borderColor: 'var(--border-color)' }}>
           {['javascript', 'python', 'java'].map(l => (
             <button
               key={l}
               id={`lang-${l}`}
               className="px-3 py-1.5 text-xs font-medium transition-colors"
               style={{
-                background: lang === l ? '#2f81f7' : 'transparent',
-                color: lang === l ? '#fff' : '#8b949e',
+                background: lang === l ? 'var(--primary)' : 'transparent',
+                color: lang === l ? '#fff' : 'var(--text-muted)',
               }}
               onClick={() => handleLangChange(l)}
             >
@@ -155,14 +155,14 @@ export default function CustomCode() {
       </div>
 
       {/* Editor + Output */}
-      <div className="flex gap-4 h-[calc(100vh-240px)] min-h-[460px]">
+      <div className="flex flex-col md:flex-row gap-4 min-h-[500px] md:h-[calc(100vh-240px)]">
         {/* Editor */}
-        <div className="flex-1 card overflow-hidden flex flex-col">
-          <div className="px-3 py-1.5 flex items-center gap-2 border-b" style={{ borderColor: '#21262d', background: '#0d1117' }}>
+        <div className="flex-1 card overflow-hidden flex flex-col h-[400px] md:h-auto">
+          <div className="px-3 py-1.5 flex items-center gap-2 border-b" style={{ borderColor: 'var(--border-color)', background: 'var(--card-hover-bg)' }}>
             <div className="flex gap-1">
-              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#f85149' }} />
-              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d29922' }} />
-              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#3fb950' }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#cf222e' }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d4a72c' }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#1a7f37' }} />
             </div>
             <span className="text-xs font-mono text-gh-subtle">main.{lang === 'javascript' ? 'js' : lang === 'python' ? 'py' : 'java'}</span>
           </div>
@@ -173,18 +173,18 @@ export default function CustomCode() {
               value={code}
               onChange={v => setCode(v || '')}
               options={{ minimap: { enabled: false }, fontSize: 13, scrollBeyondLastLine: false, lineNumbers: 'on', wordWrap: 'on' }}
-              theme="vs-dark"
+              theme="vs"
             />
           </div>
         </div>
 
         {/* Output */}
-        <div className="w-80 xl:w-96 card flex flex-col overflow-hidden">
-          <div className="px-3 py-2 border-b flex items-center gap-2" style={{ borderColor: '#21262d', background: '#0d1117' }}>
+        <div className="w-full md:w-80 xl:w-96 card flex flex-col overflow-hidden h-[300px] md:h-auto shrink-0">
+          <div className="px-3 py-2 border-b flex items-center gap-2" style={{ borderColor: 'var(--border-color)', background: 'var(--card-hover-bg)' }}>
             <Terminal size={13} className="text-gh-subtle" />
             <span className="text-xs font-mono text-gh-subtle">Output</span>
             {output && (
-              <span className="ml-auto text-[10px] font-semibold" style={{ color: output.success ? '#3fb950' : '#f85149' }}>
+              <span className="ml-auto text-[10px] font-semibold" style={{ color: output.success ? 'var(--success)' : 'var(--danger)' }}>
                 {output.success ? '● OK' : '● Error'}
               </span>
             )}
@@ -195,7 +195,7 @@ export default function CustomCode() {
               <p className="text-gh-subtle">Run your code to see output here...</p>
             )}
             {running && (
-              <p className="text-gh-blue">Executing...</p>
+              <p className="text-[var(--primary)] font-semibold animate-pulse">Executing...</p>
             )}
             {output && (
               <div className="space-y-1">
@@ -213,13 +213,13 @@ export default function CustomCode() {
           </div>
 
           {/* Tips */}
-          <div className="border-t p-3 space-y-1.5" style={{ borderColor: '#21262d' }}>
+          <div className="border-t p-3 space-y-1.5" style={{ borderColor: 'var(--border-color)' }}>
             <div className="flex items-center gap-1.5 text-xs text-gh-subtle">
               <Info size={11} />
               <span className="font-semibold">Sandbox Tips</span>
             </div>
             <ul className="text-[11px] text-gh-subtle space-y-0.5">
-              <li>• Use <code className="text-gh-blue">console.log()</code> for output</li>
+              <li>• Use <code className="text-[var(--primary)] font-mono">console.log()</code> for output</li>
               <li>• JavaScript only (in-browser sandbox)</li>
               <li>• No network, file system, or eval access</li>
               <li>• For full visualization → use the Visualizer page</li>
