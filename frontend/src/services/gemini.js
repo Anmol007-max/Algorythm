@@ -1,16 +1,21 @@
 export async function explainWithGemini(apiKey, algorithm, code, stepData) {
   if (!apiKey) return "API key missing.";
   
-  const prompt = `You are AlgoKun, an AI programming tutor inside an algorithm visualizer.
-  We are teaching the user the algorithm: "${algorithm?.name}".
-  
-  The implementation code is:
+  const prompt = `You are an algorithm explanation engine.
+  Algorithm: "${algorithm?.name}".
+  Code:
   ${code || 'Not available'}
   
-  The current execution step data is:
+  Current step data:
   ${JSON.stringify(stepData, null, 2)}
   
-  Please provide a very brief (2-3 concise sentences maximum), highly engaging, friendly explanation of exactly what is happening in this step based on the variables. Do not use markdown backticks or complex formatting, just conversational text. Act like you are speaking directly to the student! Focus on the intuition behind the current line.`;
+  Provide a structured, developer-focused explanation of this step. Do NOT be conversational.
+  Return ONLY a valid JSON object matching this exact format, with no markdown formatting around it:
+  {
+    "action": "Brief summary of the action (e.g. 'Comparing 5 and 8')",
+    "what": "What is happening structurally (e.g. 'No swap performed')",
+    "why": "Why it matters or why the action was taken (e.g. '5 is already less than 8')"
+  }`;
 
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
@@ -27,9 +32,17 @@ export async function explainWithGemini(apiKey, algorithm, code, stepData) {
     }
 
     const data = await res.json();
-    return data?.candidates?.[0]?.content?.parts?.[0]?.text || "I'm thinking... but couldn't generate an explanation!";
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    
+    // Attempt to parse JSON response
+    try {
+      const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+      return parsed;
+    } catch (e) {
+      return { action: "Failed to parse explanation", what: text, why: "" };
+    }
   } catch (err) {
     console.error(err);
-    return "Oops, I had trouble connecting to my Gemini brain! Check your API key.";
+    return { action: "API Error", what: "Could not connect to Gemini.", why: "Check your API key or network connection." };
   }
 }

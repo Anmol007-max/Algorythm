@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -6,13 +7,22 @@ import Visualizer from './pages/Visualizer'
 import CustomCode from './pages/CustomCode'
 import Problems from './pages/Problems'
 import About from './pages/About'
-import CustomCursor from './components/CustomCursor'
+import useVisualizerStore from './store/visualizerStore'
 
 export default function App() {
+  const { theme } = useVisualizerStore()
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [theme])
+
   return (
     <Router>
-      <CustomCursor />
-      <div className="flex flex-col min-h-screen" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+      <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-1">
           <Routes>

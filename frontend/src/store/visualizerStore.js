@@ -30,12 +30,15 @@ const useVisualizerStore = create((set, get) => ({
   selectedAlgorithm: null,
   steps: [],
   currentStep: 0,
-  isPlaying: false,
+  
+  // Execution State System
+  executionState: 'idle', // 'idle' | 'running' | 'paused' | 'completed'
+  speed: 800,
+  
+  // Theme System
+  theme: localStorage.getItem('theme') || 'light',
 
-  geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('geminiApiKey') || '',
-  showAlgoKun: true,
-  codePanelWidth: 320,
-
+  // Input Data
   inputArray: [64, 34, 25, 12, 22, 11, 90],
   inputTarget: 25,
   inputGraph: {
@@ -49,11 +52,8 @@ const useVisualizerStore = create((set, get) => ({
       { source: 'C', target: 'F' }, { source: 'E', target: 'F' },
     ],
     adjacency: { A: ['B','C'], B: ['A','D','E'], C: ['A','F'], D: ['B'], E: ['B','F'], F: ['C','E'] },
-    // for dijkstra we need weights: { A: [['B',4], ['C',2]], ... }
     edgesDijkstra: { A: [['B',4], ['C',2]], B: [['A',4], ['D',3], ['E',5]], C: [['A',2], ['F',6]], D: [['B',3]], E: [['B',5], ['F',1]], F: [['C',6], ['E',1]] },
-    // for topological sort (directed acyclic):
     adjacencyTopo: { A: ['C', 'D'], B: ['D', 'E'], C: ['F'], D: ['F'], E: [], F: [] },
-    // for bellman ford (directed, neg weights allowed):
     edgesBellmanFord: { A: [['B',-1], ['C',4]], B: [['C',3], ['D',2], ['E',2]], C: [], D: [['B',1], ['C',5]], E: [['D',-3]] }
   },
   inputTreeValues: [50, 30, 70, 20, 40, 60, 80],
@@ -66,17 +66,39 @@ const useVisualizerStore = create((set, get) => ({
   inputCoins: [1, 2, 5],
   inputAmount: 11,
 
-  setSelectedAlgorithm: (algo) => set({ selectedAlgorithm: algo, currentStep: 0, isPlaying: false, steps: [] }),
-  setSteps: (steps) => set({ steps, currentStep: 0, isPlaying: false }),
-  setCurrentStep: (updater) => set(s => ({ currentStep: typeof updater === 'function' ? updater(s.currentStep) : updater })),
-  setIsPlaying: (val) => set({ isPlaying: val }),
+  // Actions
+  setSelectedAlgorithm: (algo) => set({ selectedAlgorithm: algo, currentStep: 0, executionState: 'idle', steps: [] }),
+  setSteps: (steps) => set({ steps, currentStep: 0, executionState: 'idle' }),
+  setCurrentStep: (updater) => set(s => {
+    const nextStep = typeof updater === 'function' ? updater(s.currentStep) : updater
+    let state = 'paused'
+    if (nextStep >= s.steps.length - 1) state = 'completed'
+    return { currentStep: nextStep, executionState: s.executionState === 'running' ? s.executionState : state }
+  }),
+  
+  setExecutionState: (state) => set({ executionState: state }),
+  setSpeed: (val) => set({ speed: val }),
+  
+  toggleTheme: () => set(s => {
+    const newTheme = s.theme === 'light' ? 'dark' : 'light'
+    localStorage.setItem('theme', newTheme)
+    return { theme: newTheme }
+  }),
 
-  setGeminiApiKey: (key) => {
-    localStorage.setItem('geminiApiKey', key)
-    set({ geminiApiKey: key })
+  // Helpers mapped to legacy isPlaying for now
+  get isPlaying() { return get().executionState === 'running' },
+  setIsPlaying: (val) => set({ executionState: val ? 'running' : 'paused' }),
+  nextStep: () => {
+    const s = get()
+    if (s.currentStep < s.steps.length - 1) {
+      const next = s.currentStep + 1
+      set({ currentStep: next, executionState: next === s.steps.length - 1 ? 'completed' : s.executionState })
+    } else {
+      set({ executionState: 'completed' })
+    }
   },
-  setShowAlgoKun: (val) => set({ showAlgoKun: val }),
-  setCodePanelWidth: (val) => set({ codePanelWidth: val }),
+  prevStep: () => set(s => ({ currentStep: Math.max(0, s.currentStep - 1), executionState: 'paused' })),
+  reset: () => set({ currentStep: 0, executionState: 'idle' }),
 
   runAlgorithm: () => {
     const state = get()
